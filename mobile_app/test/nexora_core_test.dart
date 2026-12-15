@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:nexora_gaming_app/core/shared_widgets/nexora_product_card.dart';
 import 'package:nexora_gaming_app/core/theme/nexora_theme.dart';
 import 'package:nexora_gaming_app/core/utilities/currency_formatter.dart';
@@ -8,6 +9,10 @@ import 'package:nexora_gaming_app/core/validators/form_validators.dart';
 import 'package:nexora_gaming_app/features/products/domain/product_model.dart';
 
 void main() {
+  setUpAll(() {
+    GoogleFonts.config.allowRuntimeFetching = false;
+  });
+
   group('NaturalSearchParser', () {
     test('parses natural language price & category query', () {
       final parsed = NaturalSearchParser.parse('Gaming mouse under ₹2000');
@@ -64,8 +69,8 @@ void main() {
         theme: NexoraTheme.darkTheme,
         home: Scaffold(
           body: SizedBox(
-            width: 200,
-            height: 290,
+            width: 220,
+            height: 340,
             child: NexoraProductCard(product: product, onTap: () {}),
           ),
         ),

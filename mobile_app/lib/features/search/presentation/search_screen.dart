@@ -262,7 +262,7 @@ class _BarcodeScannerScreenState extends ConsumerState<BarcodeScannerScreen> {
       body: MobileScanner(
         onDetect: (capture) async {
           if (_handled) return;
-          final code = capture.barcodes.firstOrNull?.rawValue;
+          final code = capture.barcodes.isEmpty ? null : capture.barcodes.first.rawValue;
           if (code == null || code.isEmpty) return;
           _handled = true;
 

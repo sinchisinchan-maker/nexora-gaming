@@ -66,9 +66,10 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
 
   void _openReviewSheet(ProductModel product) {
     final orders = ref.read(ordersListProvider).valueOrNull ?? [];
-    final eligibleOrder = orders.where((o) {
+    final eligibleMatches = orders.where((o) {
       return o.items.any((item) => item['product_id'] == product.id);
-    }).firstOrNull;
+    });
+    final eligibleOrder = eligibleMatches.isEmpty ? null : eligibleMatches.first;
 
     if (eligibleOrder == null) {
       ScaffoldMessenger.of(context).showSnackBar(

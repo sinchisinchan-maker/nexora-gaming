@@ -40,23 +40,41 @@ jobs:
             cp -rn /tmp/tpl_app/android/app/src/main/res/mipmap-* "$APP_DIR/android/app/src/main/res/" || true
           done
 
-      - name: Verify & Build User APK (nexora_gaming_app)
+      - name: User App - pub get
+        working-directory: mobile_app
+        run: flutter pub get
+
+      - name: User App - analyze
+        working-directory: mobile_app
+        run: flutter analyze
+
+      - name: User App - test
+        working-directory: mobile_app
+        run: flutter test
+
+      - name: User App - build release APK
         working-directory: mobile_app
         run: |
-          flutter pub get
-          flutter analyze
-          flutter test
           flutter build apk --release \
             --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL || 'https://kisfbwallzfyenqpzhjy.supabase.co' }} \
             --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imtpc2Zid2FsbHpmeWVucXB6aGp5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyOTI4ODUsImV4cCI6MjExMjg2ODg4NX0.Vo02pViSHW8FMntnrIS1DVDegbtkgCVINU9-m9rI5To' }} \
             --dart-define=RAZORPAY_KEY_ID=${{ secrets.RAZORPAY_KEY_ID || 'rzp_test_placeholder' }}
 
-      - name: Verify & Build Admin APK (nexora_gaming_admin_app)
+      - name: Admin App - pub get
+        working-directory: mobile_admin_app
+        run: flutter pub get
+
+      - name: Admin App - analyze
+        working-directory: mobile_admin_app
+        run: flutter analyze
+
+      - name: Admin App - test
+        working-directory: mobile_admin_app
+        run: flutter test
+
+      - name: Admin App - build release APK
         working-directory: mobile_admin_app
         run: |
-          flutter pub get
-          flutter analyze
-          flutter test
           flutter build apk --release \
             --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL || 'https://kisfbwallzfyenqpzhjy.supabase.co' }} \
             --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imtpc2Zid2FsbHpmeWVucXB6aGp5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyOTI4ODUsImV4cCI6MjExMjg2ODg4NX0.Vo02pViSHW8FMntnrIS1DVDegbtkgCVINU9-m9rI5To' }}

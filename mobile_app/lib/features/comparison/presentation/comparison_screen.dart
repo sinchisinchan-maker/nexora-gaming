@@ -120,7 +120,8 @@ class ComparisonScreen extends ConsumerWidget {
                 (key) => DataRow(cells: [
                   DataCell(Text(key, style: NexoraTypography.bodyMuted())),
                   ...products.map((p) {
-                    final match = p.specifications.where((s) => s.name == key).firstOrNull;
+                    final matches = p.specifications.where((s) => s.name == key);
+                    final match = matches.isEmpty ? null : matches.first;
                     return DataCell(Text(match?.value ?? '—'));
                   }),
                 ]),

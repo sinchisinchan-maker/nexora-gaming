@@ -72,7 +72,10 @@ class OrderModel {
   });
 
   factory OrderModel.fromJson(Map<String, dynamic> json) {
-    final shipment = (json['shipments'] as List<dynamic>?)?.firstOrNull as Map<String, dynamic>?;
+    final shipments = json['shipments'] as List<dynamic>?;
+    final shipment = (shipments != null && shipments.isNotEmpty)
+        ? shipments.first as Map<String, dynamic>
+        : null;
     return OrderModel(
       id: json['id'] as String,
       orderNumber: json['order_number'] as String,

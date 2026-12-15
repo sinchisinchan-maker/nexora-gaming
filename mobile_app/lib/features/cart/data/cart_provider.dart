@@ -109,7 +109,8 @@ class CartController extends StateNotifier<CartState> {
         final variantId = map['variant_id'] as String?;
         ProductVariant? variant;
         if (variantId != null) {
-          variant = product.variants.where((v) => v.id == variantId).firstOrNull;
+          final matches = product.variants.where((v) => v.id == variantId);
+          variant = matches.isEmpty ? null : matches.first;
         }
         return CartItemModel(
           id: map['id'] as String,
@@ -137,9 +138,9 @@ class CartController extends StateNotifier<CartState> {
     final cartId = await _ensureCartId();
     if (cartId == null) return 'Unable to initialize cart';
 
-    final existing = state.items
-        .where((i) => i.productId == product.id && i.variantId == variant?.id)
-        .firstOrNull;
+    final existingList = state.items
+        .where((i) => i.productId == product.id && i.variantId == variant?.id);
+    final existing = existingList.isEmpty ? null : existingList.first;
 
     final nextQty = (existing?.quantity ?? 0) + quantity;
     if (nextQty > maxStock) return 'Only $maxStock units available in stock';

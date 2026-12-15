@@ -1,0 +1,20 @@
+{
+  "name": "nexora_gaming",
+  "private": true,
+  "version": "1.0.0",
+  "description": "NEXORA GAMING monorepo: Flutter mobile app, Next.js storefront, Next.js admin dashboard, and Supabase backend.",
+  "workspaces": [
+    "web",
+    "admin"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace=web run dev",
+    "dev:admin": "npm --workspace=admin run dev",
+    "build:web": "npm --workspace=web run build",
+    "build:admin": "npm --workspace=admin run build",
+    "typecheck:web": "npm --workspace=web run typecheck",
+    "typecheck:admin": "npm --workspace=admin run typecheck",
+    "test:web": "npm --workspace=web run test",
+    "test:admin": "npm --workspace=admin run test"
+  }
+}

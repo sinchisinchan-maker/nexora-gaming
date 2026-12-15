@@ -36,6 +36,7 @@ jobs:
           flutter create --platforms=android --org com.nexoragaming --project-name tpl_app /tmp/tpl_app
           cp -n /tmp/tpl_app/android/build.gradle* mobile_app/android/ || true
           cp -n /tmp/tpl_app/android/settings.gradle* mobile_app/android/ || true
+          sed -i 's/\(org\.jetbrains\.kotlin\.android.*version[[:space:]]*["'\'']\)[^"'\'']*/\12.1.0/' mobile_app/android/settings.gradle*
           cp -n /tmp/tpl_app/android/gradle.properties mobile_app/android/ || true
           echo "android.enableJetifier=true" >> mobile_app/android/gradle.properties
           cp -n /tmp/tpl_app/android/gradlew mobile_app/android/ || true

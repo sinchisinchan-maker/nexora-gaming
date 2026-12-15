@@ -179,6 +179,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                           isDefault: true,
                         );
                     ref.invalidate(addressesProvider);
+                    if (!mounted) return;
                     setState(() => _selectedAddressId = saved.id);
                     if (ctx.mounted) Navigator.pop(ctx);
                   },

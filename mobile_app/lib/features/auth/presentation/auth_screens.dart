@@ -277,6 +277,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
     setState(() => _loading = true);
     try {
       await SupabaseService.client.auth.signInWithOtp(email: _emailCtrl.text.trim());
+      if (!mounted) return;
       setState(() => _sent = true);
     } catch (e) {
       if (mounted) {

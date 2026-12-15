@@ -28,7 +28,7 @@ class NexoraTheme {
         centerTitle: false,
         titleTextStyle: NexoraTypography.headingMedium(),
       ),
-      cardTheme: CardThemeData(
+      cardTheme: CardTheme(
         color: NexoraColors.cardBackground,
         elevation: 0,
         shape: RoundedRectangleBorder(

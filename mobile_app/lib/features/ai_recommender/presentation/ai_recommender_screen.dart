@@ -35,6 +35,7 @@ class _AiRecommenderScreenState extends ConsumerState<AiRecommenderScreen> {
             equipment: _equipment.toList(),
             performance: _performance,
           );
+      if (!mounted) return;
       setState(() => _result = res);
     } finally {
       if (mounted) setState(() => _loading = false);

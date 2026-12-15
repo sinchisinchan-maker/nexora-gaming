@@ -107,11 +107,13 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
           .select('role')
           .eq('id', user.id)
           .maybeSingle();
+      if (!mounted) return;
       setState(() {
         _role = profile?['role'] as String?;
         _checking = false;
       });
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _error = '$e';
         _checking = false;
@@ -131,6 +133,7 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
       );
       await _checkRole();
     } catch (e) {
+      if (!mounted) return;
       setState(() => _error = '$e');
     } finally {
       if (mounted) setState(() => _signingIn = false);
